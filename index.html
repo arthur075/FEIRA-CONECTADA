@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horários - Ônibus e Remédios</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <h1>🚌 Horários & Saúde</h1>
+            <button class="menu-item active" onclick="showSection('onibus')">
+                🚌 Horários de Ônibus
+            </button>
+            <button class="menu-item" onclick="showSection('remedios')">
+                💊 Abastecimento de Remédios
+            </button>
+            <button class="menu-item" onclick="showSection('medicamentos')">
+                💊 Medicamentos Essenciais
+            </button>
+            <button class="menu-item" onclick="showSection('atendimento')">
+                🏥 Atendimento nos Bairros
+            </button>
+            <button class="menu-item" onclick="showSection('banheiros')">
+                🚻 Banheiros Adaptados
+            </button>
+            <button class="menu-item" onclick="showSection('projeto')">
+                💡 Sobre o Projeto
+            </button>
+        </div>
+
+        <div class="main-content">
+            <div id="onibus" class="content-section active">
+                <div class="header">
+                    <h2>Horários de Ônibus</h2>
+                    <p>Confira os horários e rotas disponíveis</p>
+                </div>
+
+                <!-- Card de datas dos ônibus -->
+                <div class="calendar-card">
+                    <h3><i class="fas fa-calendar-alt"></i> Datas de Circulação dos Ônibus</h3>
+                    <p>Os ônibus circulam nos dias <strong>5 e 20 de todos os meses</strong>, conforme programação abaixo:</p>
+                    
+                    <div class="calendar-dates">
+                        <div class="calendar-date highlighted">
+                            <div class="day">5</div>
+                            <div class="month">Todo mês</div>
+                        </div>
+                        <div class="calendar-date highlighted">
+                            <div class="day">20</div>
+                            <div class="month">Todo mês</div>
+                        </div>
+                    </div>
+                    
+                    <p style="margin-top: 1rem; color: #7f8c8d; font-size: 0.9rem;">
+                        <i class="fas fa-info-circle"></i> Os horários abaixo são válidos apenas nestas datas.
+                    </p>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        Linhas Centro - Bairros
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Linha</th>
+                                <th>Origem</th>
+                                <th>Destino</th>
+                                <th>Primeiro Horário</th>
+                                <th>Último Horário</th>
+                                <th>Intervalo</th>
+                                <th>Datas</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>001</strong></td>
+                                <td>Terminal Centro</td>
+                                <td>Bairro Conceição</td>
+                                <td>05:30</td>
+                                <td>22:00</td>
+                                <td>30 min</td>
+                                <td>Dias 5 e 20</td>
+                                <td><span class="status disponivel">Operando</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>002</strong></td>
+                                <td>Terminal Centro</td>
+                                <td>Bairro Tomba</td>
+                                <td>05:45</td>
+                                <td>21:30</td>
+                                <td>25 min</td>
+                                <td>Dias 5 e 20</td>
+                                <td><span class="status disponivel">Operando</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>003</strong></td>
+                                <td>Terminal Centro</td>
+                                <td>Feira VII</td>
+                                <td>06:00</td>
+                                <td>22:30</td>
+                                <td>20 min</td>
+                                <td>Dias 5 e 20</td>
+                                <td><span class="status disponivel">Operando</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>004</strong></td>
+                                <td>Terminal Centro</td>
+                                <td>Campo Limpo</td>
+                                <td>06:15</td>
+                                <td>21:00</td>
+                                <td>35 min</td>
+                                <td>Dias 5 e 20</td>
+                                <td><span class="status limitado">Limitado</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>005</strong></td>
+                                <td>Terminal Centro</td>
+                                <td>Mangabeira</td>
+                                <td>05:30</td>
+                                <td>22:15</td>
+                                <td>40 min</td>
+                                <td>Dias 5 e 20</td>
+                                <td><span class="status disponivel">Operando</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        Linhas Intercomunicação
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Linha</th>
+                                <th>Origem</th>
+                                <th>Destino</th>
+                                <th>Primeiro Horário</th>
+                                <th>Último Horário</th>
+                                <th>Intervalo</th>
+                                <th>Datas</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>101</strong></td>
+                                <td>Tomba</td>
+                                <td>Feira VII</td>
+                                <td>06:30</td>
+                                <td>18:00</td>
+                                <td>60 min</td>
+                                <td>Dias 5 e 20</td>
+                                <td><span class="status disponivel">Operando</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>102</strong></td>
+                                <td>Conceição</td>
+                                <td>Campo Limpo</td>
+                                <td>07:00</td>
+                                <td>17:30</td>
+                                <td>90 min</td>
+                                <td>Dias 5 e 20</td>
+                                <td><span class="status limitado">Limitado</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Mapa com marcadores fixos -->
+                <div class="map-container">
+                    <iframe class="map-frame" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d124769.99130231609!2d-39.01480864524813!3d-12.244065868394205!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x71439dbd0766da9%3A0xed4d58d8df9d5ffe!2sFeira%20de%20Santana%20-%20Maria%20Quit%C3%A9ria%2C%20Feira%20de%20Santana%20-%20BA!5e0!3m2!1spt-BR!2sbr!4v1758409676761!5m2!1spt-BR!2sbr" 
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                    
+                    <!-- Marcadores fixos sobre o mapa -->
+                    <div class="map-marker" style="top: 30%; left: 45%;">
+                        <i class="fas fa-bus"></i>
+                        <div class="marker-info">
+                            <h3>Terminal Centro</h3>
+                            <p>Principal terminal de ônibus da cidade</p>
+                        </div>
+                    </div>
+                    
+                    <div class="map-marker" style="top: 40%; left: 55%;">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div class="marker-info">
+                            <h3>Bairro Tomba</h3>
+                            <p>Ponto de partida das linhas 002 e 101</p>
+                        </div>
+                    </div>
+                    
+                    <div class="map-marker" style="top: 50%; left: 60%;">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div class="marker-info">
+                            <h3>Feira VII</h3>
+                            <p>Destino das linhas 003 e 101</p>
+                        </div>
+                    </div>
+                    
+                    <div class="map-marker" style="top: 35%; left: 40%;">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div class="marker-info">
+                            <h3>Bairro Conceição</h3>
+                            <p>Destino da linha 001 e partida da linha 102</p>
+                        </div>
+                    </div>
+                    
+                    <div class="map-marker" style="top: 65%; left: 50%;">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div class="marker-info">
+                            <h3>Campo Limpo</h3>
+                            <p>Destino das linhas 004 e 102</p>
+                        </div>
+                    </div>
+                    
+                    <div class="map-marker" style="top: 55%; left: 35%;">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div class="marker-info">
+                            <h3>Mangabeira</h3>
+                            <p>Destino da linha 005</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="map-legend">
+                    <div class="legend-item">
+                        <div class="legend-color terminal"></div>
+                        <span>Terminal Principal</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color parada"></div>
+                        <span>Pontos de Ônibus</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color ponto-interesse"></div>
+                        <span>Pontos de Interesse</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>Informações Importantes</h3>
+                    <ul>
+                        <li><strong>Datas de Circulação:</strong> Dias 5 e 20 de todos os meses</li>
+                        <li><strong>Cartão de Transporte:</strong> Aceito em todas as linhas</li>
+                        <li><strong>Desconto Estudante:</strong> 50% com carteirinha válida</li>
+                        <li><strong>Gratuidade:</strong> Idosos acima de 60 anos e pessoas com deficiência</li>
+                        <li><strong>Tarifa Atual:</strong> R$ 4,50 (valor sujeito a alteração)</li>
+                        <li><strong>Atendimento:</strong> Apenas nas datas programadas</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="remedios" class="content-section">
+                <div class="header">
+                    <h2>Abastecimento de Remédios</h2>
+                    <p>Disponibilidade de medicamentos nas farmácias públicas</p>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        UBS - Unidades Básicas de Saúde
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Unidade</th>
+                                <th>Endereço</th>
+                                <th>Horário Funcionamento</th>
+                                <th>Último Abastecimento</th>
+                                <th>Próximo Abastecimento</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>UBS Centro</strong></td>
+                                <td>Rua Senhor do Bonfim, 123</td>
+                                <td>07:00 - 17:00</td>
+                                <td>01/09/2025</td>
+                                <td>05/09/2025</td>
+                                <td><span class="status disponivel">Bem Abastecida</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>UBS Tomba</strong></td>
+                                <td>Av. João Durval, 456</td>
+                                <td>07:00 - 16:00</td>
+                                <td>28/08/2025</td>
+                                <td>03/09/2025</td>
+                                <td><span class="status limitado">Estoque Baixo</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>UBS Conceição</strong></td>
+                                <td>Rua da Conceição, 789</td>
+                                <td>08:00 - 17:00</td>
+                                <td>02/09/2025</td>
+                                <td>06/09/2025</td>
+                                <td><span class="status disponivel">Bem Abastecida</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>UBS Feira VII</strong></td>
+                                <td>Rua Marechal Deodoro, 321</td>
+                                <td>07:30 - 16:30</td>
+                                <td>30/08/2025</td>
+                                <td>04/09/2025</td>
+                                <td><span class="status indisponivel">Desabastecida</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>UBS Campo Limpo</strong></td>
+                                <td>Av. Campo Limpo, 654</td>
+                                <td>07:00 - 17:00</td>
+                                <td>01/09/2025</td>
+                                <td>05/09/2025</td>
+                                <td><span class="status disponivel">Bem Abastecida</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        Farmácias Populares
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Farmácia</th>
+                                    <th>Endereço</th>
+                                    <th>Horário Funcionamento</th>
+                                    <th>Último Abastecimento</th>
+                                    <th>Próximo Abastecimento</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Farmácia Popular Centro</strong></td>
+                                    <td>Praça da Matriz, 100</td>
+                                    <td>08:00 - 18:00</td>
+                                    <td>02/09/2025</td>
+                                    <td>09/09/2025</td>
+                                    <td><span class="status disponivel">Bem Abastecida</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Farmácia Popular Shopping</strong></td>
+                                    <td>Shopping Feira, Loja 45</td>
+                                    <td>09:00 - 21:00</td>
+                                    <td>31/08/2025</td>
+                                    <td>07/09/2025</td>
+                                    <td><span class="status limitado">Estoque Baixo</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>Medicamentos Disponíveis</h3>
+                    <ul>
+                        <li><strong>Medicamentos Básicos:</strong> Paracetamol, Dipirona, Ibuprofeno</li>
+                        <li><strong>Hipertensão:</strong> Captopril, Enalapril, Atenolol</li>
+                        <li><strong>Diabetes:</strong> Metformina, Glibenclamida, Insulina</li>
+                        <li><strong>Antibióticos:</strong> Amoxicilina, Cefalexina (com receita)</li>
+                        <li><strong>Outros:</strong> Omeprazol, Sinvastatina, Losartana</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>Como Retirar Medicamentos</h3>
+                    <ul>
+                        <li><strong>Documentos:</strong> RG, CPF e Cartão SUS</li>
+                        <li><strong>Receita:</strong> Obrigatória para medicamentos controlados</li>
+                        <li><strong>Validade:</strong> Receita válida por 30 dias</li>
+                        <li><strong>Quantidade:</strong> Limite de 30 dias por retirada</li>
+                        <li><strong>Horário:</strong> Conforme funcionamento de cada unidade</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="medicamentos" class="content-section">
+                <div class="header">
+                    <h2>Medicamentos Essenciais</h2>
+                    <p>Valor estimado e disponibilidade dos medicamentos essenciais</p>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        Valor Estimado dos Medicamentos Essenciais
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Medicamento</th>
+                                <th>Dosagem</th>
+                                <th>Quantidade</th>
+                                <th>Preço por Caixa</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Dipirona</strong></td>
+                                <td>500mg</td>
+                                <td>150</td>
+                                <td>R$ 15,99</td>
+                                <td>R$ 2.398,50</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ibuprofeno</strong></td>
+                                <td>200mg</td>
+                                <td>100</td>
+                                <td>R$ 29,99</td>
+                                <td>R$ 2.999,00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Amoxicilina</strong></td>
+                                <td>500mg</td>
+                                <td>120</td>
+                                <td>R$ 16,59</td>
+                                <td>R$ 1.990,80</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Azitromicina</strong></td>
+                                <td>500mg</td>
+                                <td>100</td>
+                                <td>R$ 23,59</td>
+                                <td>R$ 2.359,00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Paracetamol</strong></td>
+                                <td>500mg</td>
+                                <td>150</td>
+                                <td>R$ 13,06</td>
+                                <td>R$ 1.959,00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Loratadina</strong></td>
+                                <td>10mg</td>
+                                <td>100</td>
+                                <td>R$ 6,60</td>
+                                <td>R$ 660,00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Captopril</strong></td>
+                                <td>25mg</td>
+                                <td>100</td>
+                                <td>R$ 4,84</td>
+                                <td>R$ 484,00</td>
+                            </tr>
+                            <tr class="total-row">
+                                <td colspan="4"><strong>TOTAL ESTIMADO</strong></td>
+                                <td><strong>R$ 12.850,30</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-card">
+                    <h3>Informações sobre os Medicamentos</h3>
+                    <ul>
+                        <li><strong>Dipirona:</strong> Analgésico e antitérmico para dores e febre</li>
+                        <li><strong>Ibuprofeno:</strong> Anti-inflamatório para dores e inflamações</li>
+                        <li><strong>Amoxicilina:</strong> Antibiótico para infecções bacterianas</li>
+                        <li><strong>Azitromicina:</strong> Antibiótico de amplo espectro</li>
+                        <li><strong>Paracetamol:</strong> Analgésico e antitérmico</li>
+                        <li><strong>Loratadina:</strong> Antialérgico para alergias</li>
+                        <li><strong>Captopril:</strong> Anti-hipertensivo para controle da pressão arterial</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="atendimento" class="content-section">
+                <div class="header">
+                    <h2>Atendimento nos Bairros</h2>
+                    <p>Horários e locais de atendimento médico nos bairros</p>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        Atendimento Móvel - Carro
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Frequência</th>
+                                <th>Bairros</th>
+                                <th>Horários</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>2x por mês</strong></td>
+                                <td>Rocinha, Parque Lagoa do Subaé, Rua Nova, George Américo e Viveiros</td>
+                                <td>Manhã: 7:00 às 10:00<br>Tarde: 15:00 às 17:00</td>
+                                <td><span class="status disponivel">Ativo</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        Atendimento Móvel - Kombi/Trailer
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Frequência</th>
+                                <th>Bairros</th>
+                                <th>Horários</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>2x por mês</strong></td>
+                                <td>Rocinha, Parque Lagoa do Subaé, Rua Nova, George Américo e Viveiros</td>
+                                <td>Manhã: 10:00 às 12:00<br>Tarde: 17:00 às 19:00</td>
+                                <td><span class="status disponivel">Ativo</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        Monitoramento da Água - Rio Subaé
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rio</th>
+                                <th>Frequência</th>
+                                <th>Dias</th>
+                                <th>Horário</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Rio Subaé</strong></td>
+                                <td>4x por mês</td>
+                                <td>Toda segunda-feira</td>
+                                <td>8:00</td>
+                                <td><span class="status disponivel">Ativo</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-card">
+                    <h3>Serviços Oferecidos</h3>
+                    <ul>
+                        <li><strong>Consulta Médica:</strong> Atendimento básico de saúde</li>
+                        <li><strong>Medicamentos:</strong> Distribuição de medicamentos essenciais</li>
+                        <li><strong>Orientação:</strong> Informações sobre prevenção e cuidados com a saúde</li>
+                        <li><strong>Vacinação:</strong> Aplicação de vacinas do calendário básico</li>
+                        <li><strong>Exames:</strong> Testes rápidos para diversas condições</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="banheiros" class="content-section">
+                <div class="header">
+                    <h2>Banheiros Adaptados</h2>
+                    <p>Localização de banheiros acessíveis para pessoas com deficiência</p>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        Shoppings e Centros Comerciais
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Local</th>
+                                    <th>Endereço</th>
+                                    <th>Quantidade</th>
+                                    <th>Localização</th>
+                                    <th>Horário Funcionamento</th>
+                                    <th>Acessibilidade</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Shopping Feira</strong></td>
+                                    <td>Av. João Durval Carneiro, 500</td>
+                                    <td>4 unidades</td>
+                                    <td>1º e 2º Piso - Praça de Alimentação</td>
+                                    <td>09:00 - 22:00</td>
+                                    <td>Rampa, Barras, Fraldário</td>
+                                    <td><span class="status disponivel">Disponível</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Boulevard Shopping</strong></td>
+                                    <td>BR-324, Km 6</td>
+                                    <td>6 unidades</td>
+                                    <td>Térreo e 1º Piso - Próximo aos Elevadores</td>
+                                    <td>10:00 - 22:00</td>
+                                    <td>Rampa, Barras, Fraldário</td>
+                                    <td><span class="status disponivel">Disponível</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Centro de Abastecimento</strong></td>
+                                    <td>Av. Getúlio Vargas, 1234</td>
+                                    <td>2 unidades</td>
+                                    <td>Entrada Principal - Setor A</td>
+                                    <td>05:00 - 18:00</td>
+                                    <td>Rampa, Barras</td>
+                                    <td><span class="status disponivel">Disponível</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Plaza Shopping</strong></td>
+                                    <td>Rua Marechal Deodoro, 78</td>
+                                    <td>3 unidades</td>
+                                    <td>Térreo - Próximo à Entrada</td>
+                                    <td>09:00 - 21:00</td>
+                                    <td>Rampa, Barras, Fraldário</td>
+                                    <td><span class="status limitado">Manutenção</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        Hospitais e Unidades de Saúde
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Local</th>
+                                    <th>Endereço</th>
+                                    <th>Quantidade</th>
+                                    <th>Localização</th>
+                                    <th>Horário Funcionamento</th>
+                                    <th>Acessibilidade</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Hospital Dom Pedro de Alcântara</strong></td>
+                                    <td>Rua Conselheiro Franco, 10</td>
+                                    <td>8 unidades</td>
+                                    <td>Todos os Andares - Próximo às Enfermarias</td>
+                                    <td>24 horas</td>
+                                    <td>Rampa, Barras, Cadeirante</td>
+                                    <td><span class="status disponivel">Disponível</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Hospital da Mulher</strong></td>
+                                    <td>Av. Eduardo Fróes da Mota, 100</td>
+                                    <td>6 unidades</td>
+                                    <td>Recepção, Maternidade e Ambulatório</td>
+                                    <td>24 horas</td>
+                                    <td>Rampa, Barras, Fraldário</td>
+                                    <td><span class="status disponivel">Disponível</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>UPA Norte</strong></td>
+                                    <td>Rua Direita da Conceição, 456</td>
+                                    <td>4 unidades</td>
+                                    <td>Recepção e Observação</td>
+                                    <td>24 horas</td>
+                                    <td>Rampa, Barras</td>
+                                    <td><span class="status disponivel">Disponível</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Hospital Clériston Andrade</strong></td>
+                                    <td>Av. Clériston Andrade, 322</td>
+                                    <td>10 unidades</td>
+                                    <td>Todos os Setores</td>
+                                    <td>24 horas</td>
+                                    <td>Rampa, Barras, Cadeirante</td>
+                                    <td><span class="status disponivel">Disponível</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>CAPS - Centro Atenção Psicossocial</strong></td>
+                                    <td>Rua Professor Magalhães, 89</td>
+                                    <td>2 unidades</td>
+                                    <td>Recepção</td>
+                                    <td>07:00 - 17:00</td>
+                                    <td>Rampa, Barras</td>
+                                    <td><span class="status disponivel">Disponível</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        Espaços Públicos e Repartições
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Local</th>
+                                    <th>Endereço</th>
+                                    <th>Quantidade</th>
+                                    <th>Localização</th>
+                                    <th>Horário Funcionamento</th>
+                                    <th>Acessibilidade</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Prefeitura Municipal</strong></td>
+                                    <td>Praça da Matriz, s/n</td>
+                                    <td>3 unidades</td>
+                                    <td>Térreo e 1º Andar</td>
+                                    <td>07:00 - 13:00</td>
+                                    <td>Rampa, Barras</td>
+                                    <td><span class="status disponivel">Disponível</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Terminal Rodoviário</strong></td>
+                                    <td>Av. Senhor do Bonfim, 200</td>
+                                    <td>4 unidades</td>
+                                    <td>Saguão Principal</td>
+                                    <td>05:00 - 23:00</td>
+                                    <td>Rampa, Barras</td>
+                                    <td><span class="status disponivel">Disponível</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Centro de Convenções</strong></td>
+                                    <td>Av. Maria Quitéria, 1500</td>
+                                    <td>6 unidades</td>
+                                    <td>Hall de Entrada e Auditórios</td>
+                                    <td>Conforme Eventos</td>
+                                    <td>Rampa, Barras, Elevador</td>
+                                    <td><span class="status disponivel">Disponível</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>Recursos de Acessibilidade Disponíveis</h3>
+                    <ul>
+                        <li><strong>Rampa de Acesso:</strong> Entrada facilitada para cadeirantes</li>
+                        <li><strong>Barras de Apoio:</strong> Suporte lateral e posterior</li>
+                        <li><strong>Fraldário:</strong> Mesa para troca de fraldas adulto/infantil</li>
+                        <li><strong>Espaço Ampliado:</strong> Circulação adequada para cadeira de rodas</li>
+                        <li><strong>Acionamento Facilitado:</strong> Torneiras e dispensadores adaptados</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>Como Denunciar Problemas</h3>
+                    <ul>
+                        <li><strong>Ouvidoria Municipal:</strong> (75) 3602-8000</li>
+                        <li><strong>WhatsApp:</strong> (75) 99999-0000</li>
+                        <li><strong>Site:</strong> www.feiradesantana.ba.gov.br</li>
+                        <li><strong>Presencialmente:</strong> Secretaria de Acessibilidade</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="projeto" class="content-section">
+                <div class="header">
+                    <h2>Sobre o Projeto</h2>
+                    <p>Conectando pessoas com acessibilidade e qualidade de vida</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>🎯 Nossa Missão</h3>
+                    <p style="font-size: 1.1rem; line-height: 1.6; color: #555; margin-top: 1rem;">
+                        O <strong>Vida + Acessível</strong> é uma iniciativa que visa reunir em uma única plataforma digital as informações essenciais para melhorar a qualidade de vida da população de Feira de Santana. Nosso objetivo é facilitar o acesso a serviços básicos e promover a inclusão social através da tecnologia.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <h3>🚀 O que Oferecemos</h3>
+                    <ul style="font-size: 1rem; line-height: 1.8;">
+                        <li><strong>🚌 Transporte Público:</strong> Horários atualizados de todas as linhas de ônibus da cidade, incluindo rotas, intervalos e status operacional</li>
+                        <li><strong>💊 Abastecimento de Remédios:</strong> Informações sobre disponibilidade de medicamentos nas farmácias públicas e unidades de saúde</li>
+                        <li><strong>💊 Medicamentos Essenciais:</strong> Valor estimado e disponibilidade dos medicamentos essenciais para a população</li>
+                        <li><strong>🏥 Atendimento nos Bairros:</strong> Horários e locais de atendimento médico móvel nos bairros da cidade</li>
+                        <li><strong>🚻 Banheiros Adaptados:</strong> Localização de banheiros acessíveis para pessoas com deficiência</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>📞 Contato e Suporte</h3>
+                    <ul style="font-size: 1rem; line-height: 1.8;">
+                        <li><strong>Telefone:</strong> (75) 3602-8000</li>
+                        <li><strong>WhatsApp:</strong> (75) 99999-0000</li>
+                        <li><strong>E-mail:</strong> contato@vidaacessivel.gov.br</li>
+                        <li><strong>Site:</strong> www.vidaacessivel.gov.br</li>
+                        <li><strong>Horário de Atendimento:</strong> Segunda a sexta, das 8h às 17h</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
